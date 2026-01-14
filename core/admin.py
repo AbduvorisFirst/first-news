@@ -8,82 +8,31 @@ class PopularInline(admin.TabularInline):
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ("id", "name", "is_active")
+    list_display = ( "name", "is_active")
     search_fields = ('name',)
     ordering = ("id",)
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ("name", "ctg", '')
-    search_fields = ('name',)
+    list_display = ("name", "ctg", 'is_there', 'is_Product', 'image')
+    search_fields = ('name', 'description')
     ordering = ("id",)
 
-# class OrderInline(admin.TabularInline):
-#     model = Order
-#     extra = 0
-#     autocomplete_fields = ["product"]
-#
-#
-# # =========================
-# # CATEGORY ADMIN
-# # =========================
-# @admin.register(Category)
-# class CategoryAdmin(admin.ModelAdmin):
-#     list_display = ("id", "title")
-#     search_fields = ("title",)
-#     ordering = ("id",)
-#
-# @admin.register(Balance)
-# class CategoryAdmin(admin.ModelAdmin):
-#     list_display = ("id", "balance")
-#     search_fields = ("balance",)
-#     ordering = ("id",)
-#
-#
-# # =========================
-# # PRODUCT ADMIN
-# # =========================
-# @admin.register(Product)
-# class ProductAdmin(admin.ModelAdmin):
-#     list_display = (
-#         "id",
-#         "name",
-#         "ctg",
-#         "price",
-#     )
-#
-#     list_filter = ("ctg",)
-#     search_fields = ("name", "description")
-#     ordering = ("id",)
-#
-#     autocomplete_fields = ("ctg",)
-#
-#     fieldsets = (
-#         ("Основная информация", {
-#             "fields": ("name", "ctg", "price")
-#         }),
-#         ("Описание", {
-#             "fields": ("description",)
-#         }),
-#         ("Изображение", {
-#             "fields": ("image",)
-#         }),
-#     )
-#
-#     inlines = [OrderInline]
-#
-#
-# # =========================
-# # ORDER ADMIN
-# # =========================
-# @admin.register(Order)
-# class OrderAdmin(admin.ModelAdmin):
-#     list_display = (
-#         "id",
-#         "order",
-#         "product",
-#     )
-#
-#     list_filter = ("product",)
-#     ordering = ("id",)
+    fieldsets = (
+            ("muhim informatsoya", {
+                "fields": ("name", "ctg", 'is_Product')
+            }),
+            ("yozilish", {
+                "fields": ("description",)
+            }),
+            ("rasm", {
+                "fields": ("image",)
+            }),
+        )
+@admin.register(Client)
+class ClientAdmin(admin.ModelAdmin):
+    list_display = ("name", 'product')
+
+
+
 
